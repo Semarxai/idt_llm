@@ -13,7 +13,7 @@ and the data it consumes.
 | Figure 5a–c — controls | `scripts/fig5.py` | `results/contribution/c1_controls.csv`, `c2_controls.csv`, `c1_cos.csv` | complete |
 | C1 clears 25 / 36 / 24 | `scripts/run_c1.py` | `results/contribution/c1_nulls.csv` | complete |
 | C2 four pooled cells clear | `scripts/run_c2.py`, `run_c2b.py` | `results/contribution/c2_nulls*.csv` | complete |
-| C3 clears 620 / 784 / 143 | `scripts/run_c3.py` | `results/contribution/c3_nulls.csv` | complete |
+| C3 clears 619 / 781 / 143 | `scripts/run_c3.py` | `results/contribution/c3_nulls.csv`, column `counts_as_clearing` | complete |
 | C3 eligibility 2,171 of 2,502 | `scripts/prep_c3b.py`, `src/c3_pairing_audit.py` | `data/c3/c3_manifest.csv` | complete |
 | Control reductions 92.0 / 86.8 / 90.0% | `scripts/controls.py`, `controls_c2.py` | `results/contribution/c1_controls.csv`, `c2_controls.csv` | complete |
 | Control cosine 0.53 / 0.48 / 0.37 | `scripts/cos_c1.py`, `controls_c2.py` | `results/contribution/c1_cos.csv` | complete |
@@ -24,6 +24,11 @@ and the data it consumes.
 | C1 block check, Supplementary Table 3 | `scripts/run_block_check.py` | `results/sensitivity/block_check_*.csv`, `block_check_manifest.json` | complete |
 | Supplementary Tables 1-2, synthetic checks | `supplementary/serial_ci/validate_markov_extension.py`, `validate_serial_ci.py` | `supplementary/serial_ci/results/` | complete |
 | Length / prefix analysis | `scripts/prefix.py` | `results/contribution/prefix.csv` | complete |
+| Table 3 and Supplementary Table 4, simulated seam faults | `scripts/robustness/faults.py`, `faults_fast.py`, `stream_summary.py` | `results/robustness/faults_*.csv` | complete |
+| Supplementary Table 5, undamaged logs | `scripts/robustness/undamaged_jsd.py` | `results/robustness/undamaged_c*.csv` | complete |
+| Supplementary Table 6, encoders | `scripts/robustness/encoders.py`, `encoder_summary.py` | `results/robustness/grid_*.csv`, `encoder_summary.csv` | complete |
+| Supplementary Tables 7, 8 and 10, starting points, length, all records | `scripts/robustness/starts_c1.py`, `starts_c3.py`, `check_numbers.py` | `results/robustness/starts_*.csv` | complete |
+| Supplementary Tables 9 and 10, public multi-user corpus | `scripts/robustness/wildchat_select.py`, `wildchat_analysis.py` | `results/robustness/wildchat_*.csv` | complete |
 | Omega counts, 57 of 58 and 1,025 vs 1,015 | `scripts/omega_counts.py` | `results/closure/omega_w1_*.csv` | complete |
 | Window bands W=2 … W=50 | `scripts/omega_sweep.py`, `scripts/sweep_summary.py` | `results/closure/sweep_c*.csv` | complete |
 | D1 bound verification | `src/verify_d1_proof.py`, `src/verify_band_scaling.py` | analytic | complete |
@@ -75,3 +80,40 @@ each test to `results/sensitivity/block_check_results.csv` as it completes, so a
 interrupted run resumes. Result: 20 of 23, 20 of 24 and 14 of 17 negative at the three
 lengths, medians -0.054, -0.051 and -0.049. Like the sensitivity analysis, it needs the
 C1 source and the cached MiniLM embeddings (`SCC_TURNS`, `SCC_CACHE`).
+
+## C3 counts and saturated readings
+
+620 second-speaker and 784 first-speaker readings exceed the permutation reference. One and
+three of them are saturated (epsilon_A >= 0.99); they are flagged and not counted as clearing,
+which leaves 619 and 781. The 143 games in which both sides clear are not affected. The last
+column of `c3_nulls.csv`, `counts_as_clearing`, holds the reported value.
+
+## Robustness analyses
+
+`python scripts/robustness/check_numbers.py` recomputes the reported numbers from
+`results/robustness/`; its output is kept in `results/robustness/check_output.txt`.
+
+**Simulated seam faults.** The sent window is kept as logged and the received window is
+damaged in a declared way. C2 can be repeated from this repository (Node.js is needed for the
+tokenizer):
+
+```
+cd scripts/robustness && npm install
+python prep_c2.py work
+python faults.py C2 work/c2.json work/out 5 10
+python undamaged_jsd.py C2 work/c2.json work/out
+```
+
+For C3, `prep_c3.py` starts from the public PhotoBook logs. C1 text is not released;
+`faults_c1_streams.csv` gives its counts per message stream.
+
+**Encoders and starting points.** `encoders.py` repeats the C1 comparison with the full message
+text (MiniLM, in pieces) and with nomic-embed-text-v1.5, which needs transformers 5.5 or newer.
+`encoder_summary.csv` holds the Holm value over the ten added configurations in `holm_over_ten`.
+`starts_c1.py` and `starts_c3.py` repeat the declared configuration from 50 and 5 k-means
+starting points.
+
+**Public multi-user corpus.** `wildchat_select.py` downloads WildChat-4.8M at the recorded
+revision and applies the selection rules; `wildchat_analysis.py` computes the contribution.
+`wildchat_sample.csv` lists the 1,412 conversations by their public identifier. The text is not
+redistributed. `wildchat_1M_selection.csv` gives the counts for the smaller release.

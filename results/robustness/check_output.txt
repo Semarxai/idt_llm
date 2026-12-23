@@ -1,0 +1,182 @@
+
+== Simulated faults: windows that signal (JSD, Omega)
+c1 50 undamaged 0.0 20422 0.0% 0.0% ratio to bound JSD 0.20 Omega 0.04
+c1 50 message_truncation 0.1 20422 44.0% 0.0% ratio to bound JSD 0.97 Omega 0.17
+c1 50 message_truncation 0.2 20422 64.2% 0.0% ratio to bound JSD 1.58 Omega 0.30
+c1 50 message_truncation 0.4 20422 100.0% 20.2% ratio to bound JSD 3.18 Omega 0.64
+c1 50 message_truncation 0.6 20422 100.0% 49.9% ratio to bound JSD 5.69 Omega 1.20
+c1 50 context_truncation 0.1 20422 3.4% 0.0% ratio to bound JSD 0.56 Omega 0.12
+c1 50 context_truncation 0.2 20422 68.0% 0.2% ratio to bound JSD 1.28 Omega 0.23
+c1 50 context_truncation 0.4 20422 100.0% 8.9% ratio to bound JSD 3.17 Omega 0.51
+c1 50 context_truncation 0.6 20422 100.0% 38.2% ratio to bound JSD 6.01 Omega 0.94
+c1 50 context_compaction 0.2 20422 51.9% 0.0% ratio to bound JSD 1.05 Omega 0.19
+c1 50 context_compaction 0.4 20422 100.0% 4.5% ratio to bound JSD 2.66 Omega 0.42
+c1 50 context_compaction 0.6 20422 100.0% 26.8% ratio to bound JSD 5.02 Omega 0.78
+c1 50 misrouting 1.0 20422 0.2% 0.0% ratio to bound JSD 0.41 Omega 0.06
+c1 50 placeholder 1.0 20422 100.0% 100.0% ratio to bound JSD 46.24 Omega 12.85
+c1 50 undeclared_condensing 1.0 20422 99.9% 67.8% ratio to bound JSD 14.21 Omega 2.73
+c1 50 declared_condensing 1.0 20422 0.0% 0.0% ratio to bound JSD 0.34 Omega 0.06
+c1 20 undamaged 0.0 23344 0.0% 0.0% ratio to bound JSD 0.28 Omega 0.04
+c1 20 message_truncation 0.1 23344 15.5% 0.0% ratio to bound JSD 0.68 Omega 0.09
+c1 20 message_truncation 0.2 23344 46.5% 0.0% ratio to bound JSD 1.00 Omega 0.15
+c1 20 message_truncation 0.4 23344 90.9% 0.0% ratio to bound JSD 1.82 Omega 0.32
+c1 20 message_truncation 0.6 23344 100.0% 9.9% ratio to bound JSD 3.06 Omega 0.59
+c1 20 context_truncation 0.1 23344 0.0% 0.0% ratio to bound JSD 0.30 Omega 0.06
+c1 20 context_truncation 0.2 23344 8.6% 0.0% ratio to bound JSD 0.67 Omega 0.13
+c1 20 context_truncation 0.4 23344 92.2% 0.6% ratio to bound JSD 1.63 Omega 0.28
+c1 20 context_truncation 0.6 23344 99.9% 6.4% ratio to bound JSD 3.06 Omega 0.52
+c1 20 context_compaction 0.2 23344 1.3% 0.0% ratio to bound JSD 0.58 Omega 0.10
+c1 20 context_compaction 0.4 23344 88.2% 0.1% ratio to bound JSD 1.28 Omega 0.21
+c1 20 context_compaction 0.6 23344 100.0% 1.3% ratio to bound JSD 2.31 Omega 0.37
+c1 20 misrouting 1.0 23344 3.1% 0.0% ratio to bound JSD 0.58 Omega 0.06
+c1 20 placeholder 1.0 23344 100.0% 100.0% ratio to bound JSD 18.53 Omega 5.10
+c1 20 undeclared_condensing 1.0 23344 96.6% 51.5% ratio to bound JSD 6.61 Omega 1.33
+c1 20 declared_condensing 1.0 23344 0.0% 0.0% ratio to bound JSD 0.44 Omega 0.06
+c2 10 undamaged 0.0 240 0.0% 0.0% ratio to bound JSD 0.19 Omega 0.02
+c2 10 message_truncation 0.1 240 0.0% 0.0% ratio to bound JSD 0.39 Omega 0.03
+c2 10 message_truncation 0.2 240 3.3% 0.0% ratio to bound JSD 0.57 Omega 0.07
+c2 10 message_truncation 0.4 240 47.5% 0.0% ratio to bound JSD 1.04 Omega 0.18
+c2 10 message_truncation 0.6 240 99.2% 0.0% ratio to bound JSD 1.89 Omega 0.37
+c2 10 context_truncation 0.1 240 0.0% 0.0% ratio to bound JSD 0.10 Omega 0.03
+c2 10 context_truncation 0.2 240 0.0% 0.0% ratio to bound JSD 0.24 Omega 0.05
+c2 10 context_truncation 0.4 240 2.9% 0.0% ratio to bound JSD 0.64 Omega 0.12
+c2 10 context_truncation 0.6 240 71.7% 0.0% ratio to bound JSD 1.20 Omega 0.21
+c2 10 context_compaction 0.2 240 0.0% 0.0% ratio to bound JSD 0.18 Omega 0.03
+c2 10 context_compaction 0.4 240 0.0% 0.0% ratio to bound JSD 0.32 Omega 0.06
+c2 10 context_compaction 0.6 240 2.5% 0.0% ratio to bound JSD 0.55 Omega 0.10
+c2 10 misrouting 1.0 240 0.0% 0.0% ratio to bound JSD 0.35 Omega 0.04
+c2 10 placeholder 1.0 240 100.0% 100.0% ratio to bound JSD 9.52 Omega 1.86
+c2 10 undeclared_condensing 1.0 240 36.2% 0.0% ratio to bound JSD 0.74 Omega 0.16
+c2 10 declared_condensing 1.0 240 0.0% 0.0% ratio to bound JSD 0.21 Omega 0.03
+C2 summary equals window file: True | signals recomputed from values: True
+
+== Undamaged logs: largest share of the bound used, and signals
+c1 2 streams 116 windows 25476 max JSD 1.00 Omega 0.53 signals 0 0 | mean JSD share 0.55
+c1 5 streams 116 windows 25128 max JSD 1.00 Omega 0.51 signals 0 0 | mean JSD share 0.44
+c1 10 streams 116 windows 24548 max JSD 1.00 Omega 0.49 signals 0 0 | mean JSD share 0.36
+c1 20 streams 108 windows 23344 max JSD 0.94 Omega 0.39 signals 0 0 | mean JSD share 0.28
+c1 50 streams 80 windows 20422 max JSD 0.86 Omega 0.37 signals 0 0 | mean JSD share 0.20
+c2 2 streams 16 windows 368 max JSD 0.70 Omega 0.11 signals 0 0 | mean JSD share 0.33
+c2 5 streams 16 windows 320 max JSD 0.63 Omega 0.11 signals 0 0 | mean JSD share 0.27
+c2 10 streams 16 windows 240 max JSD 0.55 Omega 0.10 signals 0 0 | mean JSD share 0.19
+c3 2 streams 4342 windows 127623 max JSD 1.00 Omega 0.42 signals 0 0 | mean JSD share 0.83
+c3 5 streams 4342 windows 114597 max JSD 1.00 Omega 0.44 signals 0 0 | mean JSD share 0.63
+c3 10 streams 4342 windows 92887 max JSD 1.00 Omega 0.39 signals 0 0 | mean JSD share 0.45
+c3 20 streams 2540 windows 36653 max JSD 1.00 Omega 0.39 signals 0 0 | mean JSD share 0.35
+c3 50 streams 8 windows 104 max JSD 0.73 Omega 0.25 signals 0 0 | mean JSD share 0.29
+
+== Encoders: declared settings and symbol settings
+    encoder              config  both_clear  negative  median  ci_low  ci_high  sign_p  holm_within_encoder  median_eps_model_acts  median_eps_human_acts
+  minilm256 k-declared_separate          24        20 -0.0545 -0.0844  -0.0288 0.00154              0.00463                 0.0628                 0.1040
+  minilm256   k-minus1_separate          20        15 -0.0353 -0.0730  -0.0138 0.04139              0.04139                 0.0543                 0.0856
+  minilm256    k-plus1_separate          26        24 -0.0556 -0.0682  -0.0459 0.00001              0.00005                 0.0765                 0.1350
+  minilm256   k-declared_shared          30        26 -0.0485 -0.0831  -0.0347 0.00006              0.00024                 0.0657                 0.1151
+  minilm256   k-2fixed_separate          17        15 -0.0489 -0.0850  -0.0167 0.00235              0.00470                 0.0372                 0.0988
+minilm_full k-declared_separate          23        18 -0.0301 -0.0740  -0.0070 0.01062              0.02124                 0.0833                 0.1101
+minilm_full   k-minus1_separate          19        15 -0.0301 -0.0743  -0.0202 0.01921              0.02124                 0.0675                 0.1082
+minilm_full    k-plus1_separate          27        22 -0.0458 -0.0694  -0.0296 0.00151              0.00454                 0.0870                 0.1268
+minilm_full   k-declared_shared          26        23 -0.0653 -0.0881  -0.0383 0.00009              0.00035                 0.0632                 0.1268
+minilm_full   k-2fixed_separate          17        17 -0.0342 -0.0920  -0.0290 0.00002              0.00008                 0.0435                 0.1318
+      nomic k-declared_separate          25        21 -0.0714 -0.0882  -0.0398 0.00091              0.00273                 0.0771                 0.1369
+      nomic   k-minus1_separate          20        18 -0.0506 -0.0776  -0.0230 0.00040              0.00201                 0.0577                 0.1187
+      nomic    k-plus1_separate          20        16 -0.0518 -0.0784  -0.0150 0.01182              0.01182                 0.0857                 0.1363
+      nomic   k-declared_shared          26        22 -0.0802 -0.1102  -0.0509 0.00053              0.00213                 0.0681                 0.1438
+      nomic   k-2fixed_separate          21        18 -0.0545 -0.0883  -0.0099 0.00149              0.00298                 0.0420                 0.1057
+    encoder  k  eligible  both_clear  negative  median
+  minilm256  2        32           6         5 -0.0620
+  minilm256  3        16           8         6 -0.0531
+  minilm256  4        10          10         9 -0.0545
+minilm_full  2        32           5         5 -0.0301
+minilm_full  3        16           8         7 -0.0639
+minilm_full  4        10          10         6 -0.0062
+      nomic  2        32           6         6 -0.0839
+      nomic  3        16          10         9 -0.0789
+      nomic  4        10           9         6 -0.0515
+
+== C1: 50 starting points, recomputed from the per-conversation files
+minilm256 starts 50 negative medians 50 median gap 5/50/95%: -0.057 -0.041 -0.030 both clear 5/50/95%: 20 23 27 share negative 0.77 sign test p<0.05 in 37
+minilm_full paired change on the original 24 median 0.0082 Wilcoxon p 0.224 still clear 19 inconclusive 5
+minilm_full starts 50 negative medians 50 median gap 5/50/95%: -0.052 -0.033 -0.018 both clear 5/50/95%: 18 22 26 share negative 0.76 sign test p<0.05 in 33
+nomic paired change on the original 24 median 0.0029 Wilcoxon p 0.877 still clear 19 inconclusive 5
+nomic starts 50 negative medians 50 median gap 5/50/95%: -0.072 -0.057 -0.044 both clear 5/50/95%: 22 24 27 share negative 0.83 sign test p<0.05 in 48
+
+== C3: 5 starting points
+0 619 781 143 74 51.7% median -0.019 p 0.74
+1 606 824 157 82 52.2% median -0.011 p 0.63
+2 633 809 153 85 55.6% median -0.027 p 0.20
+3 596 814 146 79 54.1% median -0.019 p 0.36
+4 635 817 152 79 52.0% median -0.008 p 0.69
+
+== WildChat: counts
+                                            rule  conversations
+         all conversations in the public release         837987
+                                         English         478497
+                                25 turns or more            936
+                    user and assistant alternate            936
+                                no empty message            864
+duplicates and beginnings of longer ones removed            864
+            at least 10 different human messages            849
+                 user address (hashed) available            849
+        one random conversation per user address            522
+                           sample (at most 2000)            522
+                            sample, 25-149 turns            522
+                           sample, 150-399 turns              0
+                       sample, 400 or more turns              0
+                                            rule  conversations
+         all conversations in the public release        3199860
+                                         English        1679371
+                                25 turns or more           2730
+                    user and assistant alternate           2730
+                                no empty message           2477
+duplicates and beginnings of longer ones removed           2477
+            at least 10 different human messages           2420
+                 user address (hashed) available           2420
+        one random conversation per user address           1412
+                           sample (at most 2000)           1412
+                            sample, 25-149 turns           1409
+                           sample, 150-399 turns              3
+                       sample, 400 or more turns              0
+sample 1412 unique 1412 turns min/median/max 25 31.0 220
+{'gpt-4o': 652, 'gpt-3.5': 299, 'gpt-4.1': 179, 'gpt-4-1': 146, 'gpt-4': 136}
+
+== WildChat: recomputed from the per-conversation file
+full 0 eligible 1412 model 146 human 462 both 44 negative 36 median -0.163 p 2.5e-05
+   95% interval of the median -0.209 to -0.109
+   25 34 eligible 938 both 17 negative 14 median -0.153
+   35 59 eligible 398 both 20 negative 15 median -0.176
+   60 149 eligible 73 both 5 negative 5 median -0.178
+   150 998 eligible 3 both 2 negative 2 median -0.107
+   only human clears 418 only model clears 102 | all conversations with both values, share negative 0.745 n 1382
+full 1 eligible 1412 model 155 human 446 both 49 negative 40 median -0.130 p 9.3e-06
+full 2 eligible 1412 model 166 human 450 both 45 negative 37 median -0.224 p 1.5e-05
+full 3 eligible 1412 model 165 human 447 both 44 negative 35 median -0.184 p 0.00011
+full 4 eligible 1412 model 146 human 446 both 41 negative 32 median -0.172 p 0.00043
+full 5 eligible 1412 model 152 human 459 both 41 negative 34 median -0.225 p 2.5e-05
+full 6 eligible 1412 model 160 human 445 both 43 negative 36 median -0.188 p 9e-06
+full 7 eligible 1412 model 150 human 452 both 46 negative 37 median -0.144 p 4.1e-05
+full 8 eligible 1412 model 127 human 472 both 40 negative 33 median -0.224 p 4.2e-05
+full 9 eligible 1412 model 156 human 456 both 41 negative 35 median -0.198 p 4.9e-06
+t256 0 eligible 1412 model 144 human 486 both 54 negative 47 median -0.168 p 2.3e-08
+   95% interval of the median -0.216 to -0.112
+   25 34 eligible 938 both 19 negative 16 median -0.168
+   35 59 eligible 398 both 26 negative 22 median -0.196
+   60 149 eligible 73 both 7 negative 7 median -0.116
+   150 998 eligible 3 both 2 negative 2 median -0.141
+   only human clears 432 only model clears 90 | all conversations with both values, share negative 0.747 n 1386
+t256 1 eligible 1412 model 160 human 486 both 55 negative 48 median -0.173 p 1.3e-08
+t256 2 eligible 1412 model 152 human 489 both 54 negative 44 median -0.108 p 3.4e-06
+t256 3 eligible 1412 model 159 human 484 both 57 negative 48 median -0.155 p 1.5e-07
+t256 4 eligible 1412 model 132 human 481 both 49 negative 39 median -0.169 p 3.8e-05
+t256 5 eligible 1412 model 153 human 489 both 51 negative 42 median -0.159 p 3.4e-06
+t256 6 eligible 1412 model 149 human 468 both 49 negative 41 median -0.197 p 2e-06
+t256 7 eligible 1412 model 148 human 485 both 49 negative 42 median -0.194 p 3.6e-07
+t256 8 eligible 1412 model 136 human 503 both 53 negative 46 median -0.185 p 4e-08
+t256 9 eligible 1412 model 150 human 495 both 48 negative 44 median -0.213 p 1.5e-09
+
+== Exploratory: all conversations with a value on both sides, whether or not they clear (starting point 0)
+C1 minilm256 n 58 negative 44 75.9% median -0.0435 p 0.0001
+C1 minilm_full n 58 negative 41 70.7% median -0.0266 p 0.0022
+C1 nomic n 58 negative 44 75.9% median -0.0542 p 0.0001
+C3 n 2171 negative 1195 55.0% median -0.0230 p 2.8e-06
+WildChat full n 1382 negative 1030 74.5% median -0.1345 p 2.7e-77
+WildChat t256 n 1386 negative 1035 74.7% median -0.1450 p 1.8e-78

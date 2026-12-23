@@ -1,5 +1,7 @@
 # D6 — the distributional rung's null, and what it settles
 
+*Planning record. See `docs/README.md` for how it relates to the bound used in the manuscript.*
+
 **13 September 2026 · Semarx Research**
 
 *Closes CSV rows A06 and A07 and blocker B3. Measured on the eight 25-turn advancement

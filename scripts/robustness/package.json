@@ -1,0 +1,5 @@
+{
+  "name": "llama2-tokenize",
+  "private": true,
+  "dependencies": { "llama-tokenizer-js": "1.2.2" }
+}

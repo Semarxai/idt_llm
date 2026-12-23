@@ -1,0 +1,10 @@
+encoder,k,eligible,both_clear,negative,median
+minilm256,2,32,6,5,-0.062
+minilm256,3,16,8,6,-0.0531
+minilm256,4,10,10,9,-0.0545
+minilm_full,2,32,5,5,-0.0301
+minilm_full,3,16,8,7,-0.0639
+minilm_full,4,10,10,6,-0.0062
+nomic,2,32,6,6,-0.0839
+nomic,3,16,10,9,-0.0789
+nomic,4,10,9,6,-0.0515

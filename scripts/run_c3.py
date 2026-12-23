@@ -41,6 +41,7 @@ for gi,g in enumerate(games):
                 if len(v)<100: rec[f'clear_{name}']='NOT_ADMISSIBLE'; continue
                 rec[f'q95_{name}']=round(float(np.quantile(v,0.95)),5)
                 rec[f'clear_{name}']=bool(obs>np.quantile(v,0.95))
+        rec['counts_as_clearing'] = rec.get('clear_strat') is True and not rec['saturated']   # saturated readings are flagged, not counted
         rows.append(rec)
     if (gi+1)%50==0:
         print(f"[{gi+1}/{len(games)}] {time.time()-t0:.0f}s",flush=True)

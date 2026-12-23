@@ -1,0 +1,14 @@
+rule,conversations
+all conversations in the public release,837987
+English,478497
+25 turns or more,936
+user and assistant alternate,936
+no empty message,864
+duplicates and beginnings of longer ones removed,864
+at least 10 different human messages,849
+user address (hashed) available,849
+one random conversation per user address,522
+sample (at most 2000),522
+"  sample, 25-149 turns",522
+"  sample, 150-399 turns",0
+"  sample, 400 or more turns",0
