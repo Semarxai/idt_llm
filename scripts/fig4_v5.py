@@ -8,7 +8,7 @@ BLUE='#2A78D6'; ORANGE='#EB6834'; BG='#FCFCFB'; INK='#1a1a1a'; MUT='#6b6b6b'
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'figure.facecolor':BG,
  'axes.facecolor':BG,'axes.edgecolor':'#cfcfcf','axes.labelcolor':INK,
  'xtick.color':MUT,'ytick.color':MUT,'axes.spines.top':False,'axes.spines.right':False})
-c1=pd.read_csv('c1_nulls.csv'); c3=pd.read_csv('c3_nulls.csv'); pre=pd.read_csv('prefix.csv')
+c1=pd.read_csv(CONTRIB / 'c1_nulls.csv'); c3=pd.read_csv(CONTRIB / 'c3_nulls.csv'); pre=pd.read_csv(CONTRIB / 'prefix.csv')
 c1=c1[c1.screen=='PASS']; c3=c3[c3.screen=='PASS']
 fig=plt.figure(figsize=(12.9,8.2))
 gs=fig.add_gridspec(2,2,hspace=.60,wspace=.22,left=.065,right=.98,top=.90,bottom=.085)

@@ -10,7 +10,7 @@ and the data it consumes.
 | Figure 2a,b — Omega at W=1 | `scripts/fig2_omega_w1.py` | `results/closure/series_c1.npz`, `omega_w1_c1.csv`, `sweep_c3.csv` | complete |
 | Figure 3 — band occupancy by W | `scripts/fig3_sweep.py` | `results/closure/sweep_c*.csv` | complete |
 | Figure 4a–d — contribution | `scripts/fig4_v5.py` | `results/contribution/c1_nulls.csv`, `c3_nulls.csv` | complete |
-| Figure 5a–c — controls | `scripts/fig5.py` | `results/contribution/c1_controls.csv`, `c2_controls.csv`, `c1_cos.csv` | complete |
+| Figure 5a–c — controls | `scripts/fig5.py` | `results/contribution/c1_controls.csv`, `c2_controls.csv` | complete |
 | C1 clears 25 / 36 / 24 | `scripts/run_c1.py` | `results/contribution/c1_nulls.csv` | complete |
 | C2 four pooled cells clear | `scripts/run_c2.py`, `run_c2b.py` | `results/contribution/c2_nulls*.csv` | complete |
 | C3 clears 619 / 781 / 143 | `scripts/run_c3.py` | `results/contribution/c3_nulls.csv`, column `counts_as_clearing` | complete |
@@ -39,14 +39,20 @@ Closure provenance, column dictionary and run order are in `docs/closure_provena
 Figure 2 panel a reads `results/closure/series_c1.npz`, the per-turn series for C1; it
 contains Omega values only and no message text.
 
-All scripts resolve their inputs and outputs through `src/paths.py`, relative to the
-repository root. Run them from anywhere:
+All scripts resolve their inputs and outputs relative to the repository, so they can be run
+from any directory:
 
 ```
 pip install -r requirements.txt
 python scripts/run_c3.py        # writes results/contribution/c3_nulls.csv
 python scripts/fig4_v5.py       # writes figures/fig4_epsilon.png
 ```
+
+C2 uses all 25 turns of each run for closure. The contribution analysis excludes the first turn,
+which leaves 24 turns and 23 triples per run.
+
+For C3, unpack the public PhotoBook logs into `data/c3/photobook_raw/` (or pass their folder as
+the first argument) and run `scripts/prep_c3b.py`; it writes `c3_pairs.csv`, which `run_c3.py` reads.
 
 C1 source is not in the repository, so `scripts/run_c1.py` expects
 `data/c1/source/turns_all_ts.csv` and will not run without it. The C1 results it would
@@ -56,7 +62,7 @@ produce are already in `results/contribution/`.
 
 `scripts/run_sensitivity.py` repeats the C1 directional comparison across ten
 configurations: two embedding models (all-MiniLM-L6-v2, all-mpnet-base-v2) crossed with
-the declared symbol count, k-1, k+1, a shared prompt/response alphabet, and k fixed at 2
+the declared symbol count, k-1 (never below 2, that is max(2, k-1)), k+1, a shared prompt/response alphabet, and k fixed at 2
 across all record lengths. Each uses the full 2,000-permutation conditional reference.
 
 The MiniLM declared-k configuration reproduces the published result exactly (20 of 24

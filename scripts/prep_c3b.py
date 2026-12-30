@@ -2,8 +2,10 @@ import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'src'))
 from paths import *
 import json,glob,os,pandas as pd,numpy as np
+# usage: python scripts/prep_c3b.py [PHOTOBOOK_LOGS_DIR]   default: data/c3/photobook_raw
+LOGS=_sys.argv[1] if len(_sys.argv)>1 else str(C3 / 'photobook_raw')
 rows=[];meta=[]
-for f in sorted(glob.glob('/tmp/pb/logs_x/logs/*.json')):
+for f in sorted(glob.glob(LOGS+'/**/*.json',recursive=True)):
     d=json.load(open(f)); gname=os.path.basename(f)[:-5]
     sc=[r.get('score',0) for r in d['rounds']]
     vals=[]
@@ -30,8 +32,8 @@ for f in sorted(glob.glob('/tmp/pb/logs_x/logs/*.json')):
     if reason=='':
         for t,(a,b) in enumerate(pairs): rows.append((gname,t,a,b))
 md=pd.DataFrame(meta,columns=['game','n_utt','n_turns','drop_reason'])
-md.to_csv('c3_manifest.csv',index=False)
-pd.DataFrame(rows,columns=['game','turn','msgA','msgB']).to_csv('c3_pairs.csv',index=False)
+md.to_csv(str(C3 / 'c3_manifest_rebuilt.csv'),index=False)
+pd.DataFrame(rows,columns=['game','turn','msgA','msgB']).to_csv(str(C3 / 'c3_pairs.csv'),index=False)
 print("games:",len(md),"| kept:",(md.drop_reason=='').sum(),
       "| score_anomaly:",(md.drop_reason=='score_anomaly').sum(),
       "| below_floor:",(md.drop_reason=='below_floor').sum())

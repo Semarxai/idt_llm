@@ -14,7 +14,7 @@ Two quantities are computed:
 |---|---|---|
 | **C1** | 58 ordinary human–LLM conversations | **Not included** — personal correspondence. Derived results are included in full. |
 | **C2** | 8 controlled LLM–LLM runs | Included in `data/c2/`. |
-| **C3** | 2,171 human–human PhotoBook dialogues | **Text not redistributed.** `data/c3/c3_manifest.csv` records every game with its turn count and exclusion reason; `scripts/prep_c3.py` rebuilds the working files from the public corpus. |
+| **C3** | 2,171 human–human PhotoBook dialogues | **Text not redistributed.** `data/c3/c3_manifest.csv` records every game with its turn count and exclusion reason; `scripts/prep_c3b.py` rebuilds the working files from the public corpus. |
 | **WildChat-4.8M** | 1,412 public human–LLM conversations, one per hashed address | **Text not redistributed.** Identifiers and derived values are in `results/robustness/`; `scripts/robustness/wildchat_select.py` rebuilds the sample. |
 
 ## Layout

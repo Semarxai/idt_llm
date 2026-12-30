@@ -2,8 +2,10 @@ import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'src'))
 from paths import *
 import json,glob,os,pandas as pd
+# usage: python scripts/prep_c3.py [PHOTOBOOK_LOGS_DIR]   default: data/c3/photobook_raw
+LOGS=_sys.argv[1] if len(_sys.argv)>1 else str(C3 / 'photobook_raw')
 rows=[]
-for f in sorted(glob.glob('/tmp/pb/logs_x/logs/*.json')):
+for f in sorted(glob.glob(LOGS+'/**/*.json',recursive=True)):
     d=json.load(open(f)); gid=str(d['game_id'])
     seq=[]
     for r in d['rounds']:

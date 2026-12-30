@@ -20,7 +20,9 @@ import os, glob, json
 import numpy as np
 import pandas as pd
 
-LOGS = "/tmp/pb/logs/logs"
+import sys
+from pathlib import Path
+LOGS = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[1] / "data" / "c3" / "photobook_raw")
 FLOOR = 25
 OUT = str(C3)
 os.makedirs(OUT, exist_ok=True)
@@ -82,7 +84,7 @@ def audit(path):
     return rec
 
 
-rows = [audit(f) for f in sorted(glob.glob(f"{LOGS}/*.json"))]
+rows = [audit(f) for f in sorted(glob.glob(LOGS + "/**/*.json", recursive=True))]
 t = pd.DataFrame(rows)
 t["kept"] = t.drop_reason == ""
 t.to_csv(f"{OUT}/c3_manifest.csv", index=False)

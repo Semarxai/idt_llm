@@ -1,3 +1,4 @@
+"""Figure 5: effect of the three pairing controls. Writes figures/fig5_controls.png and .pdf"""
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / 'src'))
 from paths import *
@@ -5,94 +6,43 @@ import pandas as pd, numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-BLUE='#2A78D6'; ORANGE='#EB6834'; PBLUE='#A8C7EC'; PORANGE='#F5C0AB'; BG='#FCFCFB'
-INK='#1a1a1a'; MUT='#6b6b6b'
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'figure.facecolor':BG,
-    'axes.facecolor':BG,'axes.edgecolor':'#cfcfcf','axes.labelcolor':INK,
-    'xtick.color':MUT,'ytick.color':MUT,'axes.spines.top':False,'axes.spines.right':False})
+BLUE = '#2A78D6'; ORANGE = '#EB6834'; BG = '#FCFCFB'; MUT = '#4d4d4d'
+plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'figure.facecolor': BG, 'axes.facecolor': BG,
+    'axes.edgecolor': '#cfcfcf', 'xtick.color': MUT, 'ytick.color': MUT, 'axes.spines.top': False, 'axes.spines.right': False})
+d = pd.concat([pd.read_csv(CONTRIB / 'c1_controls.csv'), pd.read_csv(CONTRIB / 'c2_controls.csv')], ignore_index=True)
+g = d.set_index(['record', 'side', 'cell'])
+ORDER = [(r, s) for r in ('claude_90b6161d', 'claude_3df4ba21', 'claude_9c24efbd', 'C2_pooled_k3', 'C2_pooled_k2') for s in ('model', 'user')]
+CELLS = [('C1_compat_nonadj', 'Control C  same state, non-adjacent', '^', .35), ('C2_lengthA', 'Control A  length-matched', 's', .65), ('C3_dissimB', 'Control B  length-matched + dissimilar', 'D', 1)]
+col = lambda s: ORANGE if s == 'model' else BLUE
+who = {'model': 'model acting', 'user': 'human acting'}
+lab = lambda r, s: (f'C2  pooled  k = {r[-1]}' if r.startswith('C2') else f'C1  {r[7:]}') + f'   ·   {who[s]}'
+tick = lambda r, s: (f'k = {r[-1]}' if r.startswith('C2') else r[7:10]) + ('\nmod' if s == 'model' else '\nhum')
 
-a=pd.read_csv('c1_controls.csv'); a['corpus']='C1'
-b=pd.read_csv('c2_controls.csv'); b['corpus']='C2'
-d=pd.concat([a,b],ignore_index=True)
-cos=pd.concat([pd.read_csv('c1_cos.csv'),
-    b[['record','side','cell','cos_median']].dropna()],ignore_index=True)
-obs=d[d.cell=='C0_observed'].set_index(['record','side'])['eps_median']
-d['obs']=d.set_index(['record','side']).index.map(obs)
-order=[('claude_90b6161d','model'),('claude_90b6161d','user'),
-       ('claude_3df4ba21','model'),('claude_3df4ba21','user'),
-       ('claude_9c24efbd','model'),('claude_9c24efbd','user'),
-       ('C2_pooled_k3','model'),('C2_pooled_k3','user'),
-       ('C2_pooled_k2','model'),('C2_pooled_k2','user')]
-def lab(r,s):
-    who='model acting' if s=='model' else 'human acting'
-    if r.startswith('C2'): return f"C2  pooled  k = {r[-1]}  ·  {'answerer' if s=='model' else 'asker'} acting"
-    return f"C1  {r[7:15]}  ·  {who}"
-CELLS=[('C1_compat_nonadj','Control C   state-matched',  '^'),
-       ('C2_lengthA','Control A   length-matched','s'),
-       ('C3_dissimB','Control B   length + dissimilar','D')]
+fig = plt.figure(figsize=(12.9, 7.9))
+gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.23], hspace=.5, wspace=.33, left=.235, right=.98, top=.9, bottom=.09)
+ax = fig.add_subplot(gs[:, 0])
+for i, (r, s) in enumerate(ORDER):
+    o = g.loc[(r, s, 'C0_observed'), 'eps_median']
+    ax.plot([0, o], [-i+.45, -i+.45], color='#dcdcd8', lw=1.4, zorder=1); ax.plot(o, -i+.45, 'o', ms=10, color=col(s), zorder=5)
+    for j, (c, _, m, _a) in enumerate(CELLS):
+        x = g.loc[(r, s, c)]; y = -i+.22-.22*j
+        ax.plot([x.eps_lo, x.eps_hi], [y, y], color=col(s), lw=4.5, alpha=.4, solid_capstyle='butt', zorder=2)
+        ax.plot(x.eps_median, y, m, ms=8, mfc='white', mec=col(s), mew=1.9, zorder=4)
+ax.axvline(0, color='#4d4d4d', lw=1.2); ax.set_yticks([-i for i in range(10)]); ax.set_yticklabels([lab(*k) for k in ORDER], fontsize=10.5); ax.tick_params(axis='y', length=0)
+ax.set_ylim(-11.6, .9); ax.set_xlim(-.03, .43); ax.set_xlabel('ε̂'); ax.grid(axis='x', color='#dcdcd8', lw=.9); ax.set_axisbelow(True); ax.spines['left'].set_visible(False)
+ax.set_title('a   ε̂ when the adjacency is broken', loc='left', fontsize=12.5, fontweight='bold', pad=20); ax.text(0, 1.012, 'bars: 100-replicate interval', transform=ax.transAxes, fontsize=10, color=MUT)
+ax.legend(handles=[Line2D([], [], marker='o', ls='', ms=10, color=MUT, label='observed')]+[Line2D([], [], marker=m, ls='', ms=8, mfc='white', mec=MUT, mew=1.9, label=t) for _, t, m, _a in CELLS],
+          loc='lower left', frameon=False, fontsize=10, handletextpad=.4, borderaxespad=0)
 
-fig=plt.figure(figsize=(12.9,7.4))
-gs=fig.add_gridspec(2,2,width_ratios=[1.38,1],height_ratios=[1,1],hspace=.55,wspace=.30,
-                    left=.255,right=.965,top=.88,bottom=.085)
-ax=fig.add_subplot(gs[:,0])
-for i,(r,s) in enumerate(order):
-    y=len(order)-1-i; col=ORANGE if s=='model' else BLUE
-    row=d[(d.record==r)&(d.side==s)]
-    o=float(row[row.cell=='C0_observed'].eps_median.iloc[0])
-    ax.plot([0,o],[y,y],color='#d8d8d8',lw=1,zorder=1,solid_capstyle='round')
-    for (cell,_,mk) in CELLS:
-        rr=row[row.cell==cell]
-        if not len(rr): continue
-        m=float(rr.eps_median.iloc[0]); lo=float(rr.eps_lo.iloc[0]); hi=float(rr.eps_hi.iloc[0])
-        ax.plot([lo,hi],[y,y],color=col,lw=2.6,alpha=.30,solid_capstyle='round',zorder=2)
-        ax.plot(m,y,marker=mk,ms=7,mfc=BG,mec=col,mew=1.7,zorder=4)
-    ax.plot(o,y,'o',ms=9,color=col,zorder=5)
-ax.set_yticks(range(len(order)))
-ax.set_yticklabels([lab(r,s) for r,s in order][::-1],fontsize=8.6,color=INK)
-ax.axvline(0,color='#9a9a9a',lw=.9,zorder=0)
-ax.set_xlabel('ε̂',fontsize=11)
-ax.grid(axis='x',color='#ececec',lw=.8); ax.set_axisbelow(True)
-ax.set_title('a   ε̂ when the adjacency is broken',loc='left',fontsize=11.5,
-             fontweight='bold',color=INK,pad=16)
-ax.text(0,1.018,'bars: 2.5–97.5 % over 100 replicates   ·   filled circle: observed',
-        transform=ax.transAxes,fontsize=8.4,color=MUT)
-ax.legend(handles=[Line2D([],[],marker='o',ls='',ms=8,color='#555',label='observed')]+
-  [Line2D([],[],marker=mk,ls='',ms=7,mfc=BG,mec='#555',mew=1.6,label=t) for _,t,mk in CELLS],
-  loc='upper right',frameon=False,fontsize=8.3,handletextpad=.5,labelspacing=.45)
-
-ax2=fig.add_subplot(gs[0,1])
-w=.26
-for j,(cell,t,_) in enumerate(CELLS):
-    xs=[];ys=[];cs=[]
-    for i,(r,s) in enumerate(order):
-        m=cos[(cos.record==r)&(cos.side==s)&(cos.cell==cell)]
-        xs.append(i+(j-1)*w); ys.append(float(m.cos_median.iloc[0]) if len(m) else np.nan)
-        cs.append((ORANGE if s=='model' else BLUE) if j==2 else (PORANGE if s=='model' else PBLUE))
-    ax2.bar(xs,ys,width=w*.92,color=cs,edgecolor=BG,linewidth=1)
-ax2.axhline(.5,ls=(0,(4,3)),color='#7a7a7a',lw=1)
-ax2.text(len(order)-.4,.518,'predeclared ceiling 0.50',ha='right',fontsize=8.2,color=MUT)
-ax2.set_xticks([]); ax2.set_ylabel('median cosine,\ntrue action vs substitute',fontsize=8.8)
-ax2.set_ylim(0,.70); ax2.grid(axis='y',color='#ececec',lw=.8); ax2.set_axisbelow(True)
-ax2.set_title('b   Similarity of the substitute',loc='left',fontsize=11.5,fontweight='bold',color=INK,pad=14)
-ax2.text(0,1.035,'pale → solid: Control C, A, B',transform=ax2.transAxes,fontsize=8.4,color=MUT)
-
-ax3=fig.add_subplot(gs[1,1])
-for j,(cell,t,_) in enumerate(CELLS):
-    xs=[];ys=[];cs=[]
-    for i,(r,s) in enumerate(order):
-        m=d[(d.record==r)&(d.side==s)&(d.cell==cell)]
-        xs.append(i+(j-1)*w); ys.append(100*float(m.rep_clear_rate.iloc[0]) if len(m) else np.nan)
-        cs.append((ORANGE if s=='model' else BLUE) if j==2 else (PORANGE if s=='model' else PBLUE))
-    ax3.bar(xs,ys,width=w*.92,color=cs,edgecolor=BG,linewidth=1)
-ax3.set_xticks(range(len(order)))
-ax3.set_xticklabels([('90b\n'+('mod' if s=='model' else 'hum')) if r=='claude_90b6161d' else
-                     ('3df\n'+('mod' if s=='model' else 'hum')) if r=='claude_3df4ba21' else
-                     ('9c2\n'+('mod' if s=='model' else 'hum')) if r=='claude_9c24efbd' else
-                     (('k=3\n' if 'k3' in r else 'k=2\n')+('mod' if s=='model' else 'hum'))
-                     for r,s in order],fontsize=7.6)
-ax3.set_ylabel('replicates still clearing\nout of 100',fontsize=8.8); ax3.set_ylim(0,105)
-ax3.grid(axis='y',color='#ececec',lw=.8); ax3.set_axisbelow(True)
-ax3.set_title('c   Residual that still clears',loc='left',fontsize=11.5,fontweight='bold',color=INK,pad=14)
-ax3.text(0,1.035,'pale → solid: Control C, A, B',transform=ax3.transAxes,fontsize=8.4,color=MUT)
-fig.savefig(str(FIGURES / 'fig5_controls.png'),dpi=200,facecolor=BG)
-print('saved')
+def bars(ax, f, title, ylabel):
+    for j, (c, _, _m, a) in enumerate(CELLS):
+        ax.bar([i+(j-1)*.26 for i in range(10)], [f(r, s, c) for r, s in ORDER], width=.26, color=[col(s) for _, s in ORDER], alpha=a, linewidth=0)
+    ax.set_xticks(range(10)); ax.set_yticks(range(0, 101, 25)); ax.set_ylabel(ylabel, fontsize=11); ax.grid(axis='y', color='#dcdcd8', lw=.9); ax.set_axisbelow(True); ax.set_ylim(0, 112); ax.set_xlim(-.9, 9.9)
+    ax.set_title(title, loc='left', fontsize=12.5, fontweight='bold', pad=20); ax.text(0, 1.03, 'pale → solid:  Control C, A, B', transform=ax.transAxes, fontsize=10, color=MUT)
+red = lambda r, s, c: 100*(1-g.loc[(r, s, c), 'eps_median']/g.loc[(r, s, 'C0_observed'), 'eps_median'])
+ax2 = fig.add_subplot(gs[0, 1]); bars(ax2, red, 'b   How much contribution is removed', 'reduction from the\nobserved value  (%)'); ax2.set_xticklabels([])
+ax2.axhline(100, ls='--', color=MUT, lw=1.2); ax2.text(9.8, 102, 'all of it', ha='right', color=MUT)
+ax3 = fig.add_subplot(gs[1, 1]); bars(ax3, lambda r, s, c: 100*g.loc[(r, s, c), 'rep_clear_rate'], 'c   Residual that still clears', 'replicates still clearing\nout of 100'); ax3.set_xticklabels([tick(*k) for k in ORDER])
+for e in ('png', 'pdf'): fig.savefig(str(FIGURES / f'fig5_controls.{e}'), dpi=200, facecolor=BG)
+for c, t, _m, _a in CELLS: print(t[:9], 'median reduction %.1f%%' % np.median([red(r, s, c) for r, s in ORDER]))
+v = [red(r, s, c) for r, s in ORDER for c, *_ in CELLS]; print('range over cells %.0f%% to %.0f%%' % (min(v), max(v)))

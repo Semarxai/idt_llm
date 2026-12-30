@@ -5,7 +5,7 @@ import sys, numpy as np, pandas as pd
 from core import *
 NPERM=2000; KAPPA=10; MINN=5; COVER=0.70
 d=pd.read_csv(str(C2 / 'omega_advancement_test_v1_turns.csv'))
-d=d[d.turn>=2].copy()                      # turn 1 excluded, per the omega definition
+d=d[d.turn>=2].copy()                      # turn 1 excluded here; the closure analysis uses all 25 turns
 runs=sorted(d.run_id.unique()); print("runs:",len(runs),"turns/run:",d.groupby('run_id').size().unique())
 P=d.prompt.fillna('').astype(str).tolist(); R=d.response.fillna('').astype(str).tolist()
 Ep=embed(P); Er=embed(R)                   # pooled embedding, declared departure

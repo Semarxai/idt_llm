@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+type: software
+title: "Analysis package for \"Toward Measuring Structural Drift in LLM Communication Loops\""
+abstract: "Code and derived results for the manuscript \"Toward Measuring Structural Drift in LLM Communication Loops\": communication closure, normalized conditional action contribution, pairing controls, calibration simulations, sensitivity analyses, simulated seam faults, further message encodings and a public multi-user corpus (WildChat-4.8M). No message text from C1 or WildChat is included. See README.md and REPRODUCE.md."
+authors:
+  - family-names: Hafez
+    given-names: Wael
+    affiliation: "Semarx Research LLC, Alexandria, VA, USA"
+    orcid: "https://orcid.org/0000-0002-2775-6946"
+  - family-names: Nazeri
+    given-names: Amir
+    affiliation: "Semarx Research LLC, Alexandria, VA, USA"
+  - family-names: Wei
+    given-names: Chenan
+    affiliation: "University of Massachusetts, Amherst, MA, USA"
+repository-code: "https://github.com/semarxai/idt_llm"
+license: CC-BY-4.0
+version: "1.1.1"
